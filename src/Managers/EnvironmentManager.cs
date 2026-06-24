@@ -26,7 +26,7 @@ namespace CrystalSiege.Managers
         public void Initialize(int mapWidth, int mapHeight)
         {
             // Add trees around the map
-            int treeCount = 8;
+            int treeCount = 14;
             for (int i = 0; i < treeCount; i++)
             {
                 Vector2 pos = GetRandomPosition(mapWidth, mapHeight, 50, 50);
@@ -34,7 +34,7 @@ namespace CrystalSiege.Managers
             }
 
             // Add rocks scattered around
-            int rockCount = 6;
+            int rockCount = 8;
             for (int i = 0; i < rockCount; i++)
             {
                 Vector2 pos = GetRandomPosition(mapWidth, mapHeight, 50, 50);
@@ -42,7 +42,7 @@ namespace CrystalSiege.Managers
             }
 
             // Add grass patches for detail
-            int grassCount = 15;
+            int grassCount = 42;
             for (int i = 0; i < grassCount; i++)
             {
                 Vector2 pos = GetRandomPosition(mapWidth, mapHeight, 30, 30);

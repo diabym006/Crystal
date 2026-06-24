@@ -21,6 +21,7 @@ namespace CrystalSiege
         private WaveManager waveManager;
         private TowerManager towerManager;
         private EnvironmentManager environmentManager;
+        private AudioManager audioManager;
         private UIManager? uiManager;
 
         // Game entities
@@ -68,6 +69,7 @@ namespace CrystalSiege
             waveManager = new WaveManager(enemyPath);
             towerManager = new TowerManager();
             environmentManager = new EnvironmentManager();
+            audioManager = new AudioManager();
             crystal = new Crystal(new Vector2(enemyPath[enemyPath.Count - 1].X - 40, enemyPath[enemyPath.Count - 1].Y));
 
             floatingTexts = new List<FloatingText>();
@@ -101,6 +103,10 @@ namespace CrystalSiege
 
             // Initialize environment decorations (trees, rocks, grass)
             environmentManager.Initialize(800, 440);
+
+            // Start procedural background music
+            audioManager.Initialize();
+            audioManager.PlayMusic();
 
             // Setup Camera Matrices
             cameraPosition = new Vector3(400f, 480f, 580f); // Looking down from front-top
@@ -289,6 +295,8 @@ namespace CrystalSiege
             }
 
             // Update floating visual texts
+            audioManager.Update();
+
             float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
             for (int i = floatingTexts.Count - 1; i >= 0; i--)
             {
@@ -421,8 +429,9 @@ namespace CrystalSiege
                 GraphicsDevice.DepthStencilState = DepthStencilState.Default;
                 GraphicsDevice.BlendState = BlendState.Opaque;
 
-                // Draw Ground terrain (huge green block)
-                Geometry3D.DrawCube(GraphicsDevice, basic3DEffect, new Vector3(400f, -2f, 220f), new Vector3(850f, 4f, 460f), new Color(42, 74, 52));
+                // Draw layered meadow terrain
+                Geometry3D.DrawCube(GraphicsDevice, basic3DEffect, new Vector3(400f, -2f, 220f), new Vector3(850f, 4f, 460f), new Color(38, 78, 48));
+                GraphicsRenderer.DrawGroundDetail3D(GraphicsDevice, basic3DEffect, 800, 440);
 
                 // Draw Grey asphalt ribbon path segments
                 for (int i = 0; i < enemyPath.Count - 1; i++)
@@ -451,6 +460,10 @@ namespace CrystalSiege
                     else if (obj.Type == EnvironmentType.Rock)
                     {
                         GraphicsRenderer.DrawRock3D(GraphicsDevice, basic3DEffect, pos3D, (int)obj.Position.X);
+                    }
+                    else if (obj.Type == EnvironmentType.Grass)
+                    {
+                        GraphicsRenderer.DrawGrassPatch3D(GraphicsDevice, basic3DEffect, pos3D, (int)(obj.Position.X * 13 + obj.Position.Y));
                     }
                 }
 
@@ -589,6 +602,12 @@ namespace CrystalSiege
             }
 
             base.Draw(gameTime);
+        }
+
+        protected override void UnloadContent()
+        {
+            audioManager.Dispose();
+            base.UnloadContent();
         }
 
         #endregion

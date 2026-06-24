@@ -230,35 +230,46 @@ namespace CrystalSiege.Utils
 
         private static void DrawRunner(GraphicsDevice graphicsDevice, BasicEffect effect, Vector3 position, float totalSeconds, Color effectColor)
         {
-            // Fast running bug: Light blue/purple sphere
-            Color c = (effectColor == Color.White) ? new Color(100, 120, 230) : effectColor;
+            // Fast imp-like runner with a low body and bright eyes.
+            Color c = (effectColor == Color.White) ? new Color(95, 95, 210) : effectColor;
             
             // Body sphere (hops while running)
             float hop = Math.Abs((float)Math.Sin(totalSeconds * 8f)) * 4f;
             Vector3 bodyPos = position + new Vector3(0, 5 + hop, 0);
             Geometry3D.DrawSphere(graphicsDevice, effect, bodyPos, 6f, c);
+            Geometry3D.DrawSphere(graphicsDevice, effect, bodyPos + new Vector3(0, -1, -5), 3.2f, new Color(60, 55, 150));
 
             // Horns/Spikes
             Geometry3D.DrawCone(graphicsDevice, effect, bodyPos + new Vector3(-3, 4, 2), new Vector3(1.5f, 4f, 1.5f), Color.White);
             Geometry3D.DrawCone(graphicsDevice, effect, bodyPos + new Vector3(3, 4, 2), new Vector3(1.5f, 4f, 1.5f), Color.White);
+
+            // Eyes and quick feet
+            Geometry3D.DrawSphere(graphicsDevice, effect, bodyPos + new Vector3(-2.2f, 1.2f, -5.4f), 0.9f, Color.Yellow);
+            Geometry3D.DrawSphere(graphicsDevice, effect, bodyPos + new Vector3(2.2f, 1.2f, -5.4f), 0.9f, Color.Yellow);
+            float stride = (float)Math.Sin(totalSeconds * 12f) * 2f;
+            Geometry3D.DrawCube(graphicsDevice, effect, position + new Vector3(-4, 1, stride), new Vector3(3, 2, 5), new Color(45, 45, 100), 0.35f);
+            Geometry3D.DrawCube(graphicsDevice, effect, position + new Vector3(4, 1, -stride), new Vector3(3, 2, 5), new Color(45, 45, 100), -0.35f);
         }
 
         private static void DrawWarrior(GraphicsDevice graphicsDevice, BasicEffect effect, Vector3 position, float totalSeconds, Color effectColor)
         {
-            // Standard warrior: Greenish mechanical or orc-like cube
-            Color c = (effectColor == Color.White) ? new Color(60, 160, 80) : effectColor;
+            // Armored warrior with a squat torso, helmet, and shield plates.
+            Color c = (effectColor == Color.White) ? new Color(68, 150, 78) : effectColor;
 
             float hover = (float)Math.Sin(totalSeconds * 4f) * 1f;
             Vector3 bodyPos = position + new Vector3(0, 8 + hover, 0);
 
-            // Body Cube
-            Geometry3D.DrawCube(graphicsDevice, effect, bodyPos, new Vector3(12, 12, 12), c, totalSeconds);
+            Geometry3D.DrawCube(graphicsDevice, effect, bodyPos, new Vector3(13, 12, 11), c, totalSeconds * 0.25f);
+            Geometry3D.DrawCube(graphicsDevice, effect, bodyPos + new Vector3(0, 8, -1), new Vector3(8, 6, 8), new Color(45, 75, 50), totalSeconds * 0.25f);
+            Geometry3D.DrawCube(graphicsDevice, effect, bodyPos + new Vector3(0, 12, -2), new Vector3(10, 2, 10), Color.DarkSlateGray, totalSeconds * 0.25f);
 
             // Floating shoulders/shields
             Vector3 leftShield = bodyPos + new Vector3(-9, 0, 0);
             Vector3 rightShield = bodyPos + new Vector3(9, 0, 0);
-            Geometry3D.DrawCube(graphicsDevice, effect, leftShield, new Vector3(3, 8, 8), Color.DarkGray, totalSeconds);
-            Geometry3D.DrawCube(graphicsDevice, effect, rightShield, new Vector3(3, 8, 8), Color.DarkGray, totalSeconds);
+            Geometry3D.DrawCube(graphicsDevice, effect, leftShield, new Vector3(3, 9, 8), Color.DarkGray, totalSeconds * 0.4f);
+            Geometry3D.DrawCube(graphicsDevice, effect, rightShield, new Vector3(3, 9, 8), Color.DarkGray, totalSeconds * 0.4f);
+            Geometry3D.DrawSphere(graphicsDevice, effect, bodyPos + new Vector3(-2.5f, 8.5f, -5.2f), 0.9f, Color.Orange);
+            Geometry3D.DrawSphere(graphicsDevice, effect, bodyPos + new Vector3(2.5f, 8.5f, -5.2f), 0.9f, Color.Orange);
         }
 
         private static void DrawGolem(GraphicsDevice graphicsDevice, BasicEffect effect, Vector3 position, float totalSeconds, Color effectColor)
@@ -268,11 +279,14 @@ namespace CrystalSiege.Utils
 
             Vector3 bodyPos = position + new Vector3(0, 12, 0);
 
-            // Large Torso
+            // Large Torso with mossy cap
             Geometry3D.DrawCube(graphicsDevice, effect, bodyPos, new Vector3(20, 18, 20), c);
+            Geometry3D.DrawCube(graphicsDevice, effect, bodyPos + new Vector3(0, 9.5f, -1), new Vector3(17, 2, 17), new Color(55, 95, 58));
 
             // Stone head
             Geometry3D.DrawCube(graphicsDevice, effect, bodyPos + new Vector3(0, 11, 0), new Vector3(8, 8, 8), new Color(140, 140, 130));
+            Geometry3D.DrawSphere(graphicsDevice, effect, bodyPos + new Vector3(-2.3f, 12f, -4.2f), 0.9f, Color.LightCyan);
+            Geometry3D.DrawSphere(graphicsDevice, effect, bodyPos + new Vector3(2.3f, 12f, -4.2f), 0.9f, Color.LightCyan);
 
             // Stone arms (heavy hanging blocks)
             float swing = (float)Math.Sin(totalSeconds * 2f) * 4f;
@@ -291,6 +305,8 @@ namespace CrystalSiege.Utils
 
             // Core giant octahedron
             Geometry3D.DrawOctahedron(graphicsDevice, effect, bodyPos, new Vector3(18, 28, 18), c1, totalSeconds);
+            Geometry3D.DrawSphere(graphicsDevice, effect, bodyPos + new Vector3(0, 0, -7), 5f, new Color(120, 35, 160));
+            Draw3DCircleOutline(graphicsDevice, effect, position + new Vector3(0, 1.5f, 0), 24f, Color.Gold * 0.35f);
 
             // Orbiting crystals
             float radius = 18f;
@@ -307,6 +323,67 @@ namespace CrystalSiege.Utils
         #region Environment 3D Rendering
 
         /// <summary>
+        /// Draws subtle meadow color breaks so the ground does not read as one flat slab.
+        /// </summary>
+        public static void DrawGroundDetail3D(GraphicsDevice graphicsDevice, BasicEffect effect, int mapWidth, int mapHeight)
+        {
+            effect.LightingEnabled = true;
+
+            for (int x = 70; x < mapWidth; x += 130)
+            {
+                for (int z = 55; z < mapHeight; z += 95)
+                {
+                    int seed = x * 31 + z * 17;
+                    float offsetX = ((seed % 37) - 18) * 0.7f;
+                    float offsetZ = (((seed / 7) % 31) - 15) * 0.7f;
+                    float width = 58f + (seed % 29);
+                    float depth = 36f + ((seed / 3) % 24);
+                    Color color = (seed % 2 == 0)
+                        ? new Color(48, 96, 55)
+                        : new Color(32, 68, 44);
+
+                    Geometry3D.DrawCube(
+                        graphicsDevice,
+                        effect,
+                        new Vector3(x + offsetX, 0.05f, z + offsetZ),
+                        new Vector3(width, 0.12f, depth),
+                        color * 0.68f,
+                        (seed % 9) * 0.12f
+                    );
+                }
+            }
+        }
+
+        /// <summary>
+        /// Draws a small clump of low-poly grass blades.
+        /// </summary>
+        public static void DrawGrassPatch3D(GraphicsDevice graphicsDevice, BasicEffect effect, Vector3 position, int seed)
+        {
+            effect.LightingEnabled = true;
+            Random rand = new Random(seed);
+            int bladeCount = 5 + rand.Next(5);
+
+            for (int i = 0; i < bladeCount; i++)
+            {
+                float angle = (float)rand.NextDouble() * MathHelper.TwoPi;
+                float radius = 2f + (float)rand.NextDouble() * 7f;
+                Vector3 bladePos = position + new Vector3((float)Math.Cos(angle) * radius, 0.15f, (float)Math.Sin(angle) * radius);
+                float height = 5f + (float)rand.NextDouble() * 7f;
+                float lean = ((float)rand.NextDouble() - 0.5f) * 0.65f;
+                Color bladeColor = Color.Lerp(new Color(54, 116, 50), new Color(95, 158, 72), (float)rand.NextDouble());
+
+                Geometry3D.DrawCone(
+                    graphicsDevice,
+                    effect,
+                    bladePos,
+                    new Vector3(1.4f, height, 1.4f),
+                    bladeColor,
+                    angle + lean
+                );
+            }
+        }
+
+        /// <summary>
         /// Draws a 3D low-poly tree.
         /// </summary>
         public static void DrawTree3D(GraphicsDevice graphicsDevice, BasicEffect effect, Vector3 position)
@@ -314,12 +391,15 @@ namespace CrystalSiege.Utils
             effect.LightingEnabled = true;
 
             // Trunk: Brown cylinder
-            Geometry3D.DrawCylinder(graphicsDevice, effect, position, new Vector3(4, 12, 4), new Color(110, 70, 30));
+            Geometry3D.DrawCylinder(graphicsDevice, effect, position, new Vector3(5, 14, 5), new Color(105, 67, 32));
+            Geometry3D.DrawCylinder(graphicsDevice, effect, position + new Vector3(0, 1, 0), new Vector3(6, 4, 6), new Color(78, 52, 28));
 
-            // Foliage: 3 stacked green cones
-            Geometry3D.DrawCone(graphicsDevice, effect, position + new Vector3(0, 6, 0), new Vector3(18, 12, 18), new Color(35, 110, 50));
-            Geometry3D.DrawCone(graphicsDevice, effect, position + new Vector3(0, 12, 0), new Vector3(14, 10, 14), new Color(45, 130, 60));
-            Geometry3D.DrawCone(graphicsDevice, effect, position + new Vector3(0, 17, 0), new Vector3(10, 8, 10), new Color(55, 150, 70));
+            // Foliage: layered cones plus side clumps to avoid identical pine silhouettes.
+            Geometry3D.DrawCone(graphicsDevice, effect, position + new Vector3(0, 7, 0), new Vector3(22, 13, 22), new Color(28, 96, 42));
+            Geometry3D.DrawCone(graphicsDevice, effect, position + new Vector3(-4, 12, 2), new Vector3(18, 12, 18), new Color(42, 122, 55), 0.4f);
+            Geometry3D.DrawCone(graphicsDevice, effect, position + new Vector3(4, 16, -2), new Vector3(14, 10, 14), new Color(54, 148, 68), -0.25f);
+            Geometry3D.DrawSphere(graphicsDevice, effect, position + new Vector3(-8, 13, 1), 6f, new Color(35, 116, 48));
+            Geometry3D.DrawSphere(graphicsDevice, effect, position + new Vector3(7, 11, -3), 5f, new Color(48, 135, 58));
         }
 
         /// <summary>
