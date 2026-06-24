@@ -148,6 +148,20 @@ namespace CrystalSiege.Managers
 
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
+            // 1. Remove dead/reached-end enemies from the PREVIOUS frame
+            for (int i = activeEnemies.Count - 1; i >= 0; i--)
+            {
+                Enemy enemy = activeEnemies[i];
+                if (!enemy.IsAlive)
+                {
+                    if (!enemy.HasReachedEnd())
+                    {
+                        EnemiesDefeated++;
+                    }
+                    activeEnemies.RemoveAt(i);
+                }
+            }
+
             // Spawn enemies
             timeSinceLastSpawn += deltaTime;
             while (timeSinceLastSpawn >= spawnInterval && enemiesSpawnedThisWave < enemiesToSpawnThisWave)
@@ -161,16 +175,6 @@ namespace CrystalSiege.Managers
             {
                 Enemy enemy = activeEnemies[i];
                 enemy.Update(gameTime);
-
-                if (!enemy.IsAlive)
-                {
-                    EnemiesDefeated++;
-                    activeEnemies.RemoveAt(i);
-                }
-                else if (enemy.HasReachedEnd())
-                {
-                    activeEnemies.RemoveAt(i);
-                }
             }
 
             // Check wave completion

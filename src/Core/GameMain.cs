@@ -216,6 +216,7 @@ namespace CrystalSiege
             floatingTexts.Clear();
             if (uiManager != null)
             {
+                uiManager.SetCrystal(crystal);
                 uiManager.SelectedTower = null;
                 uiManager.SelectedShopTower = TowerType.Brasier;
                 uiManager.IsSpeedFast = false;
@@ -485,6 +486,7 @@ namespace CrystalSiege
                 // Draw Enemies
                 foreach (Enemy enemy in waveManager.GetActiveEnemies())
                 {
+                    if (!enemy.IsAlive) continue;
                     enemy.Draw3D(GraphicsDevice, basic3DEffect, (float)gameTime.TotalGameTime.TotalSeconds);
                 }
 

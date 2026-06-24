@@ -22,6 +22,11 @@ namespace CrystalSiege.UI
         private TowerManager towerManager;
         private Crystal crystal;
 
+        public void SetCrystal(Crystal newCrystal)
+        {
+            this.crystal = newCrystal;
+        }
+
         // UI Fonts
         private SpriteFont font;
 
